@@ -1,26 +1,77 @@
 $(function(){
 
+    let operacje = JSON.parse(localStorage.getItem("operacje")) || []
+
+    function zapisz(){
+        localStorage.setItem("operacje", JSON.stringify(operacje))
+    }
+
     
-    // walidacja fromularza
+    function wyswietl(){
+        $("#lista").empty()
+
+        for(let i = 0; i < operacje.length; i++){
+            let op = operacje[i]
+
+            let kolor = "red"
+            if(op.typ == "przychod"){
+                kolor = "green"
+            }
+
+            $("#lista").append(
+                "<tr>" +
+                    "<td>" + op.opis + "</td>" +
+                    "<td>" + op.kategoria + "</td>" +
+                    "<td style='color:" + kolor + "'>" + op.kwota.toFixed(2) + " zł</td>" +
+                    "<td>" +
+                        "<button class='btn btn-sm btn-warning edytuj' data-id='" + op.id + "'>edytuj</button> " +
+                        "<button class='btn btn-sm btn-danger usun' data-id='" + op.id + "'>usuń</button>" +
+                    "</td>" +
+                "</tr>"
+            )
+        }
+    }
+    wyswietl()
+
+
+   
 
     $("form").submit(function(e){
-        e.preventDefault
-
-        let opis = $("#opis").trim()
-        let kwota = $("#kwota").trim()
-        let typ = $("#typ")
-        let kategoria = $("#kategoria")
+        e.preventDefault()
+        let opis = $("#opis").val().trim()
+        let kwotaTekst = $("#kwota").val().trim()
+        let kwota = Number(kwotaTekst)
+        let typ = $("#typ").val()
+        let kategoria = $("#kategoria").val()
 
         if(opis.length == 0){
-            
+            $("#blad").text("opis nie może być pusty")
+            return
         }
 
-        if(kwota > 0){
-
+        if(kwotaTekst == "" || isNaN(kwota) || kwota <= 0){
+            $("#blad").text("kwota musi być większa od 0")
+            return
         }
 
+       
 
+        $("#blad").text("")
 
+        let operacja = {
+            opis: opis,
+            kwota: kwota,
+            typ: typ,
+            kategoria: kategoria
+        }
+
+        operacje.push(operacja)
+        zapisz()
+        wyswietl()
+
+        
+        $("#opis").val("")
+        $("#kwota").val("")
     })
 
 
