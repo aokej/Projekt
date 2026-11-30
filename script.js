@@ -59,6 +59,7 @@ $(function(){
         $("#blad").text("")
 
         let operacja = {
+            id: Date.now(),
             opis: opis,
             kwota: kwota,
             typ: typ,
@@ -72,6 +73,22 @@ $(function(){
         
         $("#opis").val("")
         $("#kwota").val("")
+    })
+
+   
+
+    $("#lista").on("click", ".usun", function(){
+        let id = $(this).data("id")
+
+        for(let i = 0; i < operacje.length; i++){
+            if(operacje[i].id == id){
+                operacje.splice(i, 1)
+                break
+            }
+        }
+
+        zapisz()
+        wyswietl()
     })
 
 
