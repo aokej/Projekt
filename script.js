@@ -32,6 +32,7 @@ $(function(){
             )
         }
         podsumowanie();
+        zestawienie()
     }
     wyswietl()
 
@@ -151,6 +152,56 @@ $(function(){
         }else{
             $("#saldo").css("color", "black")
         }
+    }
+
+        function zestawienie(){
+        $("#zestawienie").empty()
+        $("#pasekKategorii").empty()
+
+        let kolory = ["#e74c3c", "#3498db", "#f1c40f", "#2ecc71", "#9b59b6", "#e67e22"]
+
+        
+        let wszystkie = 0
+        for(let i = 0; i < operacje.length; i++){
+            if(operacje[i].typ == "wydatek"){
+                wszystkie = wszystkie + operacje[i].kwota
+            }
+        }
+
+        
+       
+        $("#kategoria option").each(function(index){
+            let kat = $(this).val()
+            let nazwa = $(this).text()
+            let kolor = kolory[index]
+            let suma = 0
+
+            for(let i = 0; i < operacje.length; i++){
+                if(operacje[i].typ == "wydatek" && operacje[i].kategoria == kat){
+                    suma = suma + operacje[i].kwota
+                }
+            }
+
+            let procent = 0
+            if(wszystkie > 0){
+                procent = suma / wszystkie * 100
+            }
+
+            
+            $("#pasekKategorii").append(
+                "<div class='kawalek' style='width:" + procent + "%; background-color:" + kolor + "'></div>"
+            )
+
+            
+            $("#zestawienie").append(
+                "<tr>" +
+                    "<td><div class='kwadrat' style='background-color:" + kolor + "'></div></td>" +
+                    "<td>" + nazwa + "</td>" +
+                    "<td>" + suma.toFixed(2) + " zł</td>" +
+                    "<td>" + procent.toFixed(1) + "%</td>" +
+                "</tr>"
+            )
+        })
     }
 
 
