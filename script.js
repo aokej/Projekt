@@ -1,6 +1,7 @@
 $(function(){
 
     let operacje = JSON.parse(localStorage.getItem("operacje")) || []
+    let currId = null
 
     function zapisz(){
         localStorage.setItem("operacje", JSON.stringify(operacje))
@@ -58,16 +59,31 @@ $(function(){
        
 
         $("#blad").text("")
+        
 
-        let operacja = {
-            id: Date.now(),
-            opis: opis,
-            kwota: kwota,
-            typ: typ,
-            kategoria: kategoria
+            if(currId == null){
+            let operacja = {
+                id: Date.now(),
+                opis: opis,
+                kwota: kwota,
+                typ: typ,
+                kategoria: kategoria
+            }
+            operacje.push(operacja)
+        }else{
+            
+            for(let i = 0; i < operacje.length; i++){
+                if(operacje[i].id == currId){
+                    operacje[i].opis = opis
+                    operacje[i].kwota = kwota
+                    operacje[i].typ = typ
+                    operacje[i].kategoria = kategoria
+                    break
+                }
+            }
+            currId = null
+            $("#dodaj").text("Dodaj")
         }
-
-        operacje.push(operacja)
         zapisz()
         wyswietl()
 
@@ -91,6 +107,24 @@ $(function(){
         zapisz()
         wyswietl()
     })
+
+    $("#lista").on("click", ".edytuj", function(){
+        let id = $(this).data("id")
+
+        for(let i = 0; i < operacje.length; i++){
+            if(operacje[i].id == id){
+                $("#opis").val(operacje[i].opis)
+                $("#kwota").val(operacje[i].kwota)
+                $("#typ").val(operacje[i].typ)
+                $("#kategoria").val(operacje[i].kategoria)
+                break
+            }
+        }
+
+        currId = id
+        $("#dodaj").text("Zapisz zmiany")
+    })
+
 
      function podsumowanie(){
         let przychody = 0
