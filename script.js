@@ -30,6 +30,7 @@ $(function(){
                 "</tr>"
             )
         }
+        podsumowanie();
     }
     wyswietl()
 
@@ -90,6 +91,33 @@ $(function(){
         zapisz()
         wyswietl()
     })
+
+     function podsumowanie(){
+        let przychody = 0
+        let wydatki = 0
+
+        for(let i = 0; i < operacje.length; i++){
+            if(operacje[i].typ == "przychod"){
+                przychody = przychody + operacje[i].kwota
+            }else{
+                wydatki = wydatki + operacje[i].kwota
+            }
+        }
+
+        let saldo = przychody - wydatki
+
+        $("#sumaPrzychodow").text(przychody.toFixed(2))
+        $("#sumaWydatkow").text(wydatki.toFixed(2))
+        $("#saldo").text(saldo.toFixed(2))
+
+        if(saldo > 0){
+            $("#saldo").css("color", "green")
+        }else if(saldo < 0){
+            $("#saldo").css("color", "red")
+        }else{
+            $("#saldo").css("color", "black")
+        }
+    }
 
 
 })
