@@ -63,6 +63,39 @@
         <p id="blad"></p>
     </form>
 
+        <!-- filtry -->
+         
+    <div class="row mb-3">
+        <h3>Filtry</h3>
+        <div class="col">
+            <label for="filtrTyp" class="form-label">Typ</label>
+            <select class="form-select" id="filtrTyp">
+                <option value="wszystkie">wszystkie</option>
+                <option value="wydatek">Wydatek</option>
+                <option value="przychod">Przychód</option>
+            </select>
+        </div>
+        <div class="col">
+            <label for="filtrKategoria" class="form-label">Kategoria</label>
+            <select class="form-select" id="filtrKategoria">
+                <option value="wszystkie">wszystkie</option>
+                <option value="1">kat1</option>
+                <option value="2">kat2</option>
+                <option value="3">kat3</option>
+                <option value="4">kat4</option>
+                <option value="5">kat5</option>
+            </select>
+        </div>
+        <div class="col">
+            <label for="sortowanie" class="form-label">Sortuj po kwocie</label>
+            <select class="form-select" id="sortowanie">
+                <option value="brak">bez sortowania</option>
+                <option value="rosnaco">rosnąco</option>
+                <option value="malejaco">malejaco</option>
+            </select>
+        </div>
+    </div>
+
     <!-- tabela -->
 
     <div class="border rounded-3 overflow-auto">
@@ -105,9 +138,9 @@
     <div>
         <h2>Podsumowanie</h2>
 
-        <p id="sumaPrzychodow">suma przychodów: </p>
-        <p id="sumaWydatkow">suma wydatków: </p>
-        <p id="saldo">saldo: </p>
+        <p>suma przychodów: <span id="sumaPrzychodow">0.00</span> zł</p>
+        <p>suma wydatków: <span id="sumaWydatkow">0.00</span> zł</p>
+        <p>saldo: <span id="saldo">0.00</span> zł</p>
 
     </div>
 

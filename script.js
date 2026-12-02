@@ -8,22 +8,48 @@ $(function(){
     }
 
     
-    function wyswietl(){
+        function wyswietl(){
         $("#lista").empty()
 
-        for(let i = 0; i < operacje.length; i++){
-            let op = operacje[i]
+        let filtrTyp = $("#filtrTyp").val()
+        let filtrKategoria = $("#filtrKategoria").val()
+        let sortowanie = $("#sortowanie").val()
 
-            let kolor = "red"
+        
+        let lista = []
+        for(let i = 0; i < operacje.length; i++){
+            let pasujeTyp = (filtrTyp == "wszystkie" || operacje[i].typ == filtrTyp)
+            let pasujeKat = (filtrKategoria == "wszystkie" || operacje[i].kategoria == filtrKategoria)
+
+            if(pasujeTyp && pasujeKat){
+                lista.push(operacje[i])
+            }
+        }
+
+        
+        if(sortowanie == "rosnaco"){
+            lista.sort(function(a, b){
+                 return a.kwota - b.kwota 
+            })
+        }else if(sortowanie == "malejaco"){
+            lista.sort(function(a, b){
+                 return b.kwota - a.kwota    
+            })
+        }
+
+        for(let i = 0; i < lista.length; i++){
+            let op = lista[i]
+
+            let kolor = "table-danger"
             if(op.typ == "przychod"){
-                kolor = "green"
+                kolor = "table-success"
             }
 
             $("#lista").append(
-                "<tr>" +
+                "<tr class='" + kolor + "'>" +
                     "<td>" + op.opis + "</td>" +
                     "<td>" + op.kategoria + "</td>" +
-                    "<td style='color:" + kolor + "'>" + op.kwota.toFixed(2) + " zł</td>" +
+                    "<td>" + op.kwota.toFixed(2) + " zł</td>" +
                     "<td>" +
                         "<button class='btn btn-sm btn-warning edytuj' data-id='" + op.id + "'>edytuj</button> " +
                         "<button class='btn btn-sm btn-danger usun' data-id='" + op.id + "'>usuń</button>" +
@@ -34,7 +60,12 @@ $(function(){
         podsumowanie();
         zestawienie()
     }
+
     wyswietl()
+
+    $("#filtrTyp, #filtrKategoria, #sortowanie").on("change", function(){
+        wyswietl()
+    })
 
 
    
