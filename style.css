@@ -1,0 +1,53 @@
+.pasek-tlo{
+    display: flex;
+    background-color: #e9ecef;
+    height: 30px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.kawalek{
+    height: 30px;
+}
+.kwadrat{
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+body{
+    width: 60%;
+    margin: 0 auto;
+    padding: 1% 0;
+}
+
+h2{
+    font-size: 140%;
+    margin: 0 0 1% 0;
+}
+h3{
+    font-size: 110%;
+    margin: 0 0 1% 0;
+}
+
+.karta{
+    border: thin solid lightgray;
+    border-radius: 1%;
+    padding: 2%;
+    margin-bottom: 2%;
+}
+.karta p{
+    margin-bottom: 0.5%;
+}
+
+.tabela{
+    margin-bottom: 2%;
+}
+
+#blad{
+    color: #dc3545;
+    margin: 1% 0 0 0;
+}
+
+#sumaPrzychodow, #sumaWydatkow, #saldo{
+    font-weight: bold;
+}
